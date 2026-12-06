@@ -40,7 +40,7 @@ async function searchCars(input, origin) {
 async function recalls({ make, model, year }) {
   const list = await getRecalls({ make, model, year });
   if (!list.length) return `No recalls found for a ${year} ${make} ${model}. Recalls are per VIN, so they should still check the exact car at nhtsa.gov/recalls.`;
-  return `${list.length} recall(s) for the ${year} ${make} ${model} model (check the exact car's VIN at nhtsa.gov/recalls to see if it was fixed):\n` +
+  return `${list.length} recall(s) for the ${year} ${make} ${model} model${list.length > 5 ? ", the 5 newest below" : ""} (check the exact car's VIN at nhtsa.gov/recalls to see if it was fixed):\n` +
     list.slice(0, 5).map((r) => `${r.part} (${r.date}${r.urgent ? ", park outside or do not drive" : ""}): ${r.risk.slice(0, 200)}`).join("\n");
 }
 
