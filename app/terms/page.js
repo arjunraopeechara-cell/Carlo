@@ -25,7 +25,7 @@ export default function Terms() {
       <p>Monthly payments, interest, prices, values and rates on Carlo are estimates. They use average rates and simple assumptions about tax and fees, which are stated next to the figures. A lender or dealer may offer different terms. The numbers on your contract are the ones that count, so check them before you sign.</p>
 
       <h2>Carlo's replies</h2>
-      <p>Carlo currently answers from set scripts and loan maths. It can misread a message or get something wrong. Check anything important yourself.</p>
+      <p>Carlo's chat uses an AI model (Claude, made by Anthropic) together with loan maths and set scripts. It can misread a message or get something wrong. Check anything important yourself.</p>
 
       <h2>Listings</h2>
       <ul>

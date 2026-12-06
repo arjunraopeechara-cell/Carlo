@@ -22,7 +22,7 @@ export default function Privacy() {
       <ul>
         <li><b>Your shortlist before you sign in</b> is kept in your browser's storage.</li>
         <li><b>Your sign-in session</b> is kept in your browser's storage so you stay signed in.</li>
-        <li><b>Your conversation with Carlo</b> happens in your browser. It is not sent to Carlo's servers or saved. Closing the page clears it.</li>
+        <li><b>Your conversation with Carlo</b> is sent through Carlo's server to Anthropic, the company that makes the Claude AI model, so it can write Carlo's replies. Carlo does not save your conversation, and closing the page clears it. Please don't include personal details such as your name, address or account numbers in the chat.</li>
         <li><b>Numbers you type</b> into the budget, loan and sell pages, such as income, credit score range and car prices, are used for the sums on the page. They are not saved or sent anywhere.</li>
       </ul>
 
@@ -32,6 +32,7 @@ export default function Privacy() {
       <h2>Other companies involved</h2>
       <ul>
         <li><b>Supabase</b> stores accounts and shortlists and sends the sign-in emails.</li>
+        <li><b>Anthropic</b> writes Carlo's chat replies using its Claude AI model. It receives the messages in your conversation, keeps them for a limited time under its own privacy policy, and by default does not use them to train its models.</li>
         <li><b>Vercel</b> hosts the site. Like any web host, it logs technical details of visits, such as IP address and browser type.</li>
         <li><b>NHTSA</b>, the US road-safety agency, supplies crash-test ratings and recalls. Your browser asks NHTSA directly for the make, model and year you are viewing, so NHTSA sees your IP address.</li>
         <li><b>eBay</b>, where live listings are shown. Listing photos load from eBay's servers, so eBay sees your IP address. Opening a listing takes you to eBay, where eBay's own privacy policy applies.</li>
