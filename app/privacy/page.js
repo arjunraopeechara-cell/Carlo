@@ -22,7 +22,7 @@ export default function Privacy() {
       <ul>
         <li><b>Your shortlist before you sign in</b> is kept in your browser's storage.</li>
         <li><b>Your sign-in session</b> is kept in your browser's storage so you stay signed in.</li>
-        <li><b>Your conversation with Carlo</b> is sent through Carlo's server to Anthropic, the company that makes the Claude AI model, so it can write Carlo's replies. Carlo does not save your conversation, and closing the page clears it. Please don't include personal details such as your name, address or account numbers in the chat.</li>
+        <li><b>Your conversation with Carlo</b> is sent through Carlo's server to Anthropic, the company that makes the Claude AI model, so it can write Carlo's replies. Carlo does not save your conversation, and closing the page clears it. Please don't include personal details such as your name, address or account numbers in the chat. To limit each person to 40 messages an hour, a scrambled code made from your IP address (not the address itself) is kept for one hour.</li>
         <li><b>Numbers you type</b> into the budget, loan and sell pages, such as income, credit score range and car prices, are used for the sums on the page. They are not saved or sent anywhere.</li>
       </ul>
 

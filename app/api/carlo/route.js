@@ -2,21 +2,13 @@ import Anthropic from "@anthropic-ai/sdk";
 import { PROMPT } from "@/lib/carlo-prompt";
 import { TOOLS, RUN } from "@/lib/carlo-tools";
 import { getRecalls } from "@/lib/nhtsa";
+import { tooMany } from "@/lib/rate-limit";
 
 // Carlo's AI chat. The browser sends the conversation as plain text turns; this route adds Carlo's instructions and tools,
 // runs any tools Claude asks for, and streams back one JSON object per line:
 // {t:"text",v} reply text, {t:"cars",items} listings to show, {t:"ask",fields} a form to show, {t:"fallback"} use the scripted Carlo.
 const MODEL = "claude-haiku-5-5"; // cheapest model; switch to "claude-sonnet-5-5" for more capable replies at ~20x the cost
 const MAX_TURNS = 24, MAX_CHARS = 2000, PER_HOUR = 40, LOOPS = 6;
-
-// ponytail: per-server-instance memory, so the limit resets when Vercel starts a new instance. Use a database counter if abuse shows up.
-const hits = new Map();
-function tooMany(ip) {
-  const now = Date.now(), list = (hits.get(ip) || []).filter((t) => now - t < 3600e3);
-  list.push(now); hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > PER_HOUR;
-}
 
 function cleanTurns(messages) {
   if (!Array.isArray(messages)) return null;
@@ -51,7 +43,7 @@ export async function POST(request) {
   const apiKey = (process.env.ANTHROPIC_API_KEY || process.env.Anthropic_api_keuy || "").trim();
   if (!apiKey) return one({ t: "fallback" });
   const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
-  if (tooMany(ip)) return one({ t: "text", v: "You've sent a lot of messages in the last hour. Give me a little break and try again soon." });
+  if (await tooMany(ip, PER_HOUR)) return one({ t: "text", v: "You've sent a lot of messages in the last hour. Give me a little break and try again soon." });
   const turns = cleanTurns((await request.json().catch(() => ({}))).messages);
   if (!turns) return one({ t: "text", v: "That message is a bit long for me. Could you send a shorter version?" });
 
