@@ -497,3 +497,7 @@ a.ghost { display: grid; place-items: center; text-decoration: none; text-align:
 .cf-foot .go { min-height: 46px; padding: 0 22px; font-size: 1rem; }
 .cf-skip { min-height: 46px; padding: 0 16px; border: 0; background: none; color: var(--muted); font-weight: 700; }
 .cf :disabled { opacity: .6; cursor: default; }
+
+.cp-new { margin-left: auto; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: .88rem; cursor: pointer; }
+.cp-new:hover { border-color: currentColor; }
+.cp-new:disabled { opacity: .5; cursor: default; }

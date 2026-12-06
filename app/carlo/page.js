@@ -105,7 +105,8 @@ export default function CarloPage() {
           <div className="cp-topics">{TOPICS.map(([t, label = t]) => <button key={t} type="button" disabled={busy} onClick={() => send(t)}>{label}</button>)}</div>
         </aside>
         <section className="chat cp-chat" aria-label="Conversation with Carlo">
-          <div className="chat-head"><span className="avatar" aria-hidden="true">c</span><span><b>Carlo</b><small>{log ? (busy ? "Typing…" : "Your conversation") : "Example conversation"}</small></span></div>
+          <div className="chat-head"><span className="avatar" aria-hidden="true">c</span><span><b>Carlo</b><small>{log ? (busy ? "Typing…" : "Your conversation") : "Example conversation"}</small></span>
+            {log && <button type="button" className="cp-new" disabled={busy} onClick={() => { setLog(null); script.current = {}; input.current?.focus(); }}>New chat</button>}</div>
           {log ? (
             <div className="log" ref={logEl} aria-live="polite">
               {log.map((e, i) => e.who === "me" ? <p key={i} className="msg me">{e.text}</p>
