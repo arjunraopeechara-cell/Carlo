@@ -15,7 +15,7 @@ const TOPICS = [["How much car can I afford?"], ["I'm at the dealership right no
 // Carlo's reply text: blank lines split bubbles, and a line starting "Say:" becomes a "say this" bubble.
 function Bubbles({ text }) {
   const out = [];
-  for (const para of text.split(/\n\s*\n/)) {
+  for (const para of text.replace(/\*\*/g, "").split(/\n\s*\n/)) {
     let rest = [];
     const flush = () => { if (rest.join("").trim()) out.push(["him", rest.join("\n").trim()]); rest = []; };
     for (const line of para.split("\n")) {
