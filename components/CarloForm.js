@@ -14,7 +14,7 @@ const CHOICES = {
   car_type: { q: "What kind of car are you after?", label: "Car type", opts: ["Sedan", "Hatchback or wagon", "SUV", "Pickup truck", "Minivan", "Not sure yet"] },
   use: { q: "What's it mostly for?", label: "Mostly for", opts: ["Commuting", "College", "Family", "Road trips", "Work or hauling", "Snow"] },
 };
-const START = ["How much car can I afford?", "Can you check a dealer's quote?", "I'm at the dealership right now", "Can I practise negotiating with you?", "I'm buying from a private seller"];
+const START = ["How much car can I afford?", "Can you check a dealer's quote?", "I'm at the dealership right now", "Can I practice negotiating with you?", "I'm buying from a private seller"];
 
 function Slider({ s, value, set, disabled }) {
   const p = ((value - s.min) / (s.max - s.min)) * 100;

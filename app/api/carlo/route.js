@@ -3,6 +3,7 @@ import { PROMPT } from "@/lib/carlo-prompt";
 import { TOOLS, RUN } from "@/lib/carlo-tools";
 import { getRecalls } from "@/lib/nhtsa";
 import { tooMany } from "@/lib/rate-limit";
+import { searchUrl, tidyList, ebayGet } from "@/lib/ebay";
 
 // Carlo's AI chat. The browser sends the conversation as plain text turns; this route adds Carlo's instructions and tools,
 // runs any tools Claude asks for, and streams back one JSON object per line:
@@ -20,10 +21,13 @@ function cleanTurns(messages) {
   return turns;
 }
 
-async function searchCars(input, origin) {
-  const q = new URLSearchParams({ make: input.make || "", model: input.model || "", max: input.max_price || 0, type: input.type || "", year: input.year_from || 0, miles: input.max_miles || 0 });
-  const d = await fetch(new URL("/api/ebay?" + q, origin)).then((r) => r.json());
-  const items = (d.items || []).slice(0, 6);
+// Calls eBay directly rather than through /api/ebay, so chat searches don't share one rate-limit bucket.
+async function searchCars(input) {
+  const clean = (v) => String(v || "").replace(/[^\w .&-]/g, "").slice(0, 40);
+  const r = await ebayGet(searchUrl({ make: clean(input.make), model: clean(input.model), max: Number(input.max_price) || 0, type: clean(input.type), year: Number(input.year_from) || 0, miles: Number(input.max_miles) || 0 }));
+  if (r && !r.ok) throw new Error("car search failed");
+  const d = r ? tidyList(r.data) : { items: [] };
+  const items = d.items.slice(0, 6);
   const text = items.length ? `${d.total} matches; showing these ${items.length} as cards:\n` + items.map((i) => `${i.title}, ${i.auction ? "current bid " : ""}$${i.price.toLocaleString("en-US")}`).join("\n")
     : "No matching cars found right now. Suggest widening the search.";
   return { text, items };
@@ -48,7 +52,6 @@ export async function POST(request) {
   if (!turns) return one({ t: "text", v: "That message is a bit long for me. Could you send a shorter version?" });
 
   const client = new Anthropic({ apiKey });
-  const origin = new URL(request.url).origin;
   const body = new ReadableStream({
     async start(ctrl) {
       const send = (o) => ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n"));
@@ -72,7 +75,7 @@ export async function POST(request) {
           const results = await Promise.all(uses.map(async (b) => {
             try {
               let text;
-              if (b.name === "search_cars") { const r = await searchCars(b.input, origin); if (r.items.length) send({ t: "cars", items: r.items }); text = r.text; }
+              if (b.name === "search_cars") { const r = await searchCars(b.input); if (r.items.length) send({ t: "cars", items: r.items }); text = r.text; }
               else if (b.name === "recalls") text = await recalls(b.input);
               else if (RUN[b.name]) text = RUN[b.name](b.input);
               else throw new Error("Unknown tool");
