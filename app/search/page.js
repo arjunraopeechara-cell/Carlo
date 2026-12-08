@@ -10,17 +10,19 @@ import { MILES } from "@/lib/ebay";
 import { priceFor, fmt, round100, TERM, DOWN } from "@/lib/loan";
 
 // The filters live in the URL, so a search can be shared or bookmarked.
-const SV = { monthly: 0, make: "", model: "", type: "", fuel: "", miles: 0, year: 0, sort: "best" };
+const SV = { monthly: 0, make: "", model: "", type: "", fuel: "", miles: 0, year: 0, titles: "", sort: "best" };
 const SORTS = { best: ["Best match", (a, b) => a.rank - b.rank], price: ["Lowest price", (a, b) => a.price - b.price],
   newest: ["Newest", (a, b) => b.year - a.year || a.miles - b.miles], miles: ["Lowest mileage", (a, b) => a.miles - b.miles] };
 const MONTHLY = [250, 300, 350, 400, 450, 500, 600, 700, 800];
 const YEARS = Array.from({ length: THIS_YEAR - 2013 }, (_, i) => THIS_YEAR - i);
 const TYPE_CHIPS = [["", "All"], ["SUV", "SUVs"], ["Car", "Cars"], ["Truck", "Trucks"], ["Minivan", "Minivans"], ["Wagon", "Wagons"]];
 const FUEL_CHIPS = [["", "Any"], ["G", "Gas"], ["H", "Hybrid"], ["P", "Plug-in hybrid"], ["E", "Electric"]];
+const TITLE_CHIPS = [["", "Clean only"], ["all", "Include salvage and rebuilt"]];
 
 function read(q) {
   const sv = { ...SV };
   for (const k of ["make", "model", "type", "fuel", "sort"]) if (q.get(k)) sv[k] = q.get(k);
+  if (q.get("titles") === "all") sv.titles = "all";
   for (const k of ["monthly", "miles", "year"]) sv[k] = Number(q.get(k)) || 0;
   if (!SORTS[sv.sort]) sv.sort = "best";
   return sv;
@@ -50,6 +52,7 @@ export default function Search() {
   const active = [
     sv.monthly && ["monthly", `Up to ${fmt(sv.monthly)}/mo`], sv.make && ["make", sv.make], sv.model && ["model", sv.model], sv.type && ["type", PLURAL[sv.type] || sv.type],
     sv.fuel && ["fuel", FUELNAME[sv.fuel] || sv.fuel], sv.miles && ["miles", `Under ${sv.miles / 1000}k miles`], sv.year && ["year", `${sv.year} or newer`],
+    sv.titles && ["titles", "Salvage and rebuilt included"],
   ].filter(Boolean);
 
   return (
@@ -77,6 +80,9 @@ export default function Search() {
             {FUEL_CHIPS.map(([k, label]) => <button key={k} type="button" aria-pressed={sv.fuel === k} onClick={() => set("fuel", k)}>{label}</button>)}</div></div>
           <label className="field">Mileage<select {...select("miles")}><option value={0}>Any mileage</option>{MILES.map((m) => <option key={m} value={m}>Under {m / 1000}k miles</option>)}</select></label>
           <label className="field">Year<select {...select("year")}><option value={0}>Any year</option>{YEARS.map((y) => <option key={y} value={y}>{y} or newer</option>)}</select></label>
+          <div className="f-group"><p className="f-label">Title</p><div className="filters" role="group" aria-label="Title">
+            {TITLE_CHIPS.map(([k, label]) => <button key={k} type="button" aria-pressed={sv.titles === k} onClick={() => set("titles", k)}>{label}</button>)}</div>
+            <p className="fine">A salvage or rebuilt title means an insurer once wrote the car off. These cars cost less but can be harder to insure, finance and sell later. Get an independent inspection first.</p></div>
         </aside>
         <div className="sv-results">
           <div className="active-chips">

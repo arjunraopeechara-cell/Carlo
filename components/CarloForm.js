@@ -13,6 +13,7 @@ const SLIDERS = {
 const CHOICES = {
   car_type: { q: "What kind of car are you after?", label: "Car type", opts: ["Sedan", "Hatchback or wagon", "SUV", "Pickup truck", "Minivan", "Not sure yet"] },
   use: { q: "What's it mostly for?", label: "Mostly for", opts: ["Commuting", "College", "Family", "Road trips", "Work or hauling", "Snow"] },
+  titles: { q: "Would you consider a salvage or rebuilt title? They cost less but are harder to insure, finance and sell.", label: "Title", opts: ["Clean title only", "Salvage or rebuilt is OK"], one: true },
 };
 const START = ["How much car can I afford?", "Can you check a dealer's quote?", "I'm at the dealership right now", "Can I practice negotiating with you?", "I'm buying from a private seller"];
 
@@ -23,9 +24,9 @@ function Slider({ s, value, set, disabled }) {
 }
 
 export default function CarloForm({ fields, onAnswer, done }) {
-  const [v, setV] = useState(() => ({ ...Object.fromEntries(Object.entries(SLIDERS).map(([k, s]) => [k, s.start])), min: 8000, max: 20000, credit_note: "", car_type: [], use: [] }));
+  const [v, setV] = useState(() => ({ ...Object.fromEntries(Object.entries(SLIDERS).map(([k, s]) => [k, s.start])), min: 8000, max: 20000, credit_note: "", car_type: [], use: [], titles: [] }));
   const set = (k) => (x) => setV((o) => ({ ...o, [k]: x }));
-  const toggle = (k, x) => setV((o) => ({ ...o, [k]: o[k].includes(x) ? o[k].filter((y) => y !== x) : [...o[k], x] }));
+  const toggle = (k, x) => setV((o) => ({ ...o, [k]: o[k].includes(x) ? o[k].filter((y) => y !== x) : CHOICES[k].one ? [x] : [...o[k], x] }));
   const has = (k) => fields.includes(k);
 
   if (has("start")) return (
@@ -59,7 +60,7 @@ export default function CarloForm({ fields, onAnswer, done }) {
           if (SLIDERS[k]) return (
             <div key={k} className="cf-g"><p className="cf-q">{SLIDERS[k].q} <b className="cf-v">{SLIDERS[k].show(v[k])}</b></p><Slider s={SLIDERS[k]} value={v[k]} set={set(k)} /></div>);
           if (CHOICES[k]) return (
-            <div key={k} className="cf-g"><p className="cf-q">{CHOICES[k].q} <small>Pick any</small></p>
+            <div key={k} className="cf-g"><p className="cf-q">{CHOICES[k].q} <small>{CHOICES[k].one ? "Pick one" : "Pick any"}</small></p>
               <div className="cf-opts">{CHOICES[k].opts.map((x) => <button key={x} type="button" aria-pressed={v[k].includes(x)} onClick={() => toggle(k, x)}>{x}</button>)}</div></div>);
           return null;
         })}

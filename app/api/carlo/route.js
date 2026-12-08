@@ -24,11 +24,11 @@ function cleanTurns(messages) {
 // Calls eBay directly rather than through /api/ebay, so chat searches don't share one rate-limit bucket.
 async function searchCars(input) {
   const clean = (v) => String(v || "").replace(/[^\w .&-]/g, "").slice(0, 40);
-  const r = await ebayGet(searchUrl({ make: clean(input.make), model: clean(input.model), max: Number(input.max_price) || 0, type: clean(input.type), year: Number(input.year_from) || 0, miles: Number(input.max_miles) || 0 }));
+  const r = await ebayGet(searchUrl({ make: clean(input.make), model: clean(input.model), max: Number(input.max_price) || 0, type: clean(input.type), year: Number(input.year_from) || 0, miles: Number(input.max_miles) || 0, titles: input.titles === "all" ? "all" : "" }));
   if (r && !r.ok) throw new Error("car search failed");
-  const d = r ? tidyList(r.data) : { items: [] };
+  const d = r ? tidyList(r.data, input.titles === "all" ? "all" : "") : { items: [] };
   const items = d.items.slice(0, 6);
-  const text = items.length ? `${d.total} matches; showing these ${items.length} as cards:\n` + items.map((i) => `${i.title}, ${i.auction ? "current bid " : ""}$${i.price.toLocaleString("en-US")}`).join("\n")
+  const text = items.length ? `${d.total} matches; showing these ${items.length} as cards:\n` + items.map((i) => `${i.title}, ${i.auction ? "current bid " : ""}$${i.price.toLocaleString("en-US")}${i.branded ? " (salvage or rebuilt title)" : ""}`).join("\n")
     : "No matching cars found right now. Suggest widening the search.";
   return { text, items };
 }

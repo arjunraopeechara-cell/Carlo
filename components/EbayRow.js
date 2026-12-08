@@ -17,7 +17,7 @@ export function EbayCard({ i }) {
         {i.auction ? <p className="l-pay">Current bid. The final price will be higher.</p>
           : i.price < 5000 ? <p className="l-pay">Cars at this price are usually bought with cash.</p>
           : <p className="l-pay"><b>{fmt(payment(i.price, apr))}/mo</b> est. · {apr}% APR · {TERM} mo</p>}
-        <p className="l-away">{i.where}<span className="tag">On eBay</span></p>
+        <p className="l-away">{i.where}{i.branded && <span className="tag">Salvage or rebuilt</span>}<span className="tag">On eBay</span></p>
       </div>
     </article>
   );
@@ -27,21 +27,21 @@ export function EbayCard({ i }) {
 export default function EbayRow({ sv = {}, max = 0, title = "For sale now", count = 12 }) {
   const [items, setItems] = useState([]);
   const [shown, setShown] = useState(count);
-  const { make = "", model = "", type = "", fuel = "", miles = 0, year = 0, sort = "", min = 0, everyday = "" } = sv;
+  const { make = "", model = "", type = "", fuel = "", miles = 0, year = 0, sort = "", min = 0, everyday = "", titles = "" } = sv;
   useEffect(() => {
     const stop = new AbortController();
-    const q = new URLSearchParams({ make, model, type, fuel, miles, year, sort, min, everyday, max: Number.isFinite(max) ? Math.round(max) : 0 });
+    const q = new URLSearchParams({ make, model, type, fuel, miles, year, sort, min, everyday, titles, max: Number.isFinite(max) ? Math.round(max) : 0 });
     setShown(count);
     fetch("/api/ebay?" + q, { signal: stop.signal }).then((r) => r.json()).then((d) => setItems(d.items || [])).catch(() => {});
     return () => stop.abort();
-  }, [make, model, type, fuel, miles, year, sort, min, everyday, max, count]);
+  }, [make, model, type, fuel, miles, year, sort, min, everyday, titles, max, count]);
 
   if (!items.length) return null;
   const list = sort === "newest" ? [...items].sort((a, b) => b.year - a.year) : items;
   return (
     <section className="ebay" aria-label="Real cars from eBay Motors">
       <h2>{title}</h2>
-      <p className="fine">Real cars listed by sellers on eBay Motors, clean titles only. Carlo has not checked them.</p>
+      <p className="fine">Real cars listed by sellers on eBay Motors, {titles === "all" ? "including salvage and rebuilt titles. Each car's page shows its title" : "clean titles only"}. Carlo has not checked them.</p>
       <div className="listing-grid">{list.slice(0, shown).map((i) => <EbayCard key={i.id} i={i} />)}</div>
       {list.length > shown && <div className="more-row"><button type="button" className="ghost" onClick={() => setShown(shown + count)}>Show {Math.min(count, list.length - shown)} more</button></div>}
     </section>
