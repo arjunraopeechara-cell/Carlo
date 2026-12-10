@@ -249,6 +249,8 @@ a.go, a.ghost { display: inline-grid; place-items: center; }
 .l-pay b { color: var(--ink); }
 .l-away { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
 .l-away .tag { margin: 0; background: var(--tile); }
+.tag-link { position: relative; z-index: 1; text-decoration: none; } /* sits above the card's own link */
+.tag-link:hover { text-decoration: underline; }
 
 /* Search */
 .sv-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }

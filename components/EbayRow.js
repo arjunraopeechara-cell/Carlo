@@ -17,7 +17,7 @@ export function EbayCard({ i }) {
         {i.auction ? <p className="l-pay">Current bid. The final price will be higher.</p>
           : i.price < 5000 ? <p className="l-pay">Cars at this price are usually bought with cash.</p>
           : <p className="l-pay"><b>{fmt(payment(i.price, apr))}/mo</b> est. · {apr}% APR · {TERM} mo</p>}
-        <p className="l-away">{i.where}{i.branded && <span className="tag">Salvage or rebuilt</span>}<span className="tag">On eBay</span></p>
+        <p className="l-away">{i.where}{i.branded && <span className="tag">Salvage or rebuilt</span>}<a className="tag tag-link" href={"https://www.ebay.com/itm/" + i.id.slice(5)} target="_blank" rel="noopener noreferrer">View on eBay ↗</a></p>
       </div>
     </article>
   );
