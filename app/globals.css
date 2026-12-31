@@ -54,6 +54,11 @@ a.bar-cta { display: inline-grid; place-items: center; text-decoration: none; }
 .hero-copy { display: grid; gap: 18px; }
 h1 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); text-transform: uppercase; text-wrap: balance; }
 .sub { max-width: 32em; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+/* What the site does, in three plain lines. Hairlines, no icons. */
+.does { display: grid; margin: -6px 0 0; padding: 0; list-style: none; max-width: 42em; }
+.does li { padding: 9px 0; border-top: 1px solid var(--line); font-size: clamp(1rem, 1.8vw, 1.1rem); }
+.does li:last-child { border-bottom: 1px solid var(--line); }
+.does b { color: var(--ink); }
 
 /* Road and hero cars */
 .street { position: relative; margin-top: 36px; padding-bottom: 26px; }

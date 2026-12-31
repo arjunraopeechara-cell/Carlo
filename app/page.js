@@ -18,7 +18,7 @@ const TYPES = [["SUVs", "suv", "#C9CCD2", (m) => m[3] === "SUV", "type=SUV"], ["
   ["Minivans", "suv", "#C9CCD2", (m) => m[3] === "Minivan", "type=Minivan"], ["Hybrids", "sedan", "#3A9BB5", (m) => /[HP]/.test(m[4]), "fuel=H"], ["Electric", "hatch", "#2B8C6B", (m) => m[4].includes("E"), "fuel=E"]];
 const STARTERS = [["How much car can I afford?", "How much can I afford?"], ["I'm at the dealership right now. What should I say?", "I'm at the dealership"],
   ["Can you check this quote from a dealer?", "Check a quote"], ["Can I practice negotiating with you?", "Practice negotiating"]];
-const TABS = [["carlo", "Ask Carlo"], ["budget", "Budget"], ["brand", "Brand"]];
+const TABS = [["budget", "By budget"], ["brand", "By brand"], ["carlo", "Ask Carlo"]];
 const carloHref = (q) => "/carlo" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "");
 
 function AskPane() {
@@ -117,7 +117,7 @@ function BrandPane() {
 
 export default function Home() {
   const { apr, band } = useCarlo();
-  const [tab, setTab] = useState("carlo");
+  const [tab, setTab] = useState("budget"); // most first-time buyers know their budget before they know the car
   const [allBrands, setAllBrands] = useState(false);
   // Same $20,000 loan at three lengths. Bar length is the interest paid.
   const terms = [48, 60, 72].map((n) => { const pmt = LOAN / perDollar(apr, n); return { n, pmt, interest: pmt * n - LOAN }; });
@@ -128,8 +128,13 @@ export default function Home() {
         <div className="in">
           <div className="hero-grid">
             <div className="hero-copy">
-              <h1>Meet Carlo. He's on your side at the dealership.</h1>
-              <p className="sub">Your personal guide to buying a first car. Carlo works out what you can afford, checks the dealer's numbers and tells you what to say.</p>
+              <h1>Find a used car you can afford, and get help buying it</h1>
+              <p className="sub">Carlo is a free website for first-time car buyers in the US. It doesn't sell cars or loans. Here you can:</p>
+              <ul className="does">
+                <li><b>Search real used cars for sale</b> and see what each one costs a month.</li>
+                <li><b>Work out your budget</b> from what you can pay each month, interest included.</li>
+                <li><b>Chat with Carlo, an AI guide,</b> to check a dealer's quote or know what to say.</li>
+              </ul>
               <section className="panel" aria-label="Find a car">
                 <div className="tabs" role="group" aria-label="Find a car by">
                   {TABS.map(([k, label]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{label}</button>)}

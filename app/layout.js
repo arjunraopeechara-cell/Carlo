@@ -9,8 +9,8 @@ const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variab
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
-  title: { default: "Carlo", template: "%s · Carlo" },
-  description: "Your personal guide to buying a first car. Carlo works out what you can afford, checks the dealer's numbers and tells you what to say.",
+  title: { default: "Carlo: used cars you can afford, and help buying one", template: "%s · Carlo" },
+  description: "A free site for first-time car buyers in the US. Search real used cars for sale with the monthly cost of each, work out your budget, and chat with an AI guide that checks dealer quotes.",
 };
 
 export default function RootLayout({ children }) {
