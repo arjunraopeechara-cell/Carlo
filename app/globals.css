@@ -542,3 +542,4 @@ body > footer { padding-bottom: 96px; } /* room so the helper never sits on the 
   .h-note { left: 12px !important; right: 12px !important; top: auto !important; bottom: 100px !important; width: auto !important; max-width: none; }
 }
 .helper-picking [data-explain] { position: relative; z-index: 2; } /* above the card's full-size link */
+body:has(dialog[open]) .helper { display: none; } /* never on top of a dialog */
