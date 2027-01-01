@@ -22,6 +22,10 @@ function useEbay(id) {
   return item;
 }
 
+// Which helper note (lib/helper-notes.js) each detail row gets.
+const SPEC_NOTES = { Mileage: "mileage", Title: "title", VIN: "vin", Drive: "drive", Transmission: "transmission", "Sold by": "sold-by", "eBay seller": "seller" };
+const ROW_NOTES = { "Total interest": "interest", "Total of payments": "total-payments", "Full cost with down payment": "full-cost" };
+
 export default function CarPage() {
   const { id } = useParams(), real = id.startsWith("ebay-");
   const item = useEbay(real ? id : ""), l = real ? (item?.id ? item : null) : byId[id];
@@ -58,7 +62,7 @@ export default function CarPage() {
             : <div className="cv-photo"><Car type={SHAPE[l.kind]} color={l.paint} /><span className="badge">Photos coming soon</span></div>}
           <section className="cv-sec">
             <h2>Key details</h2>
-            <dl className="specs">{specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <dl className="specs">{specs.map(([k, v]) => <div key={k} data-explain={SPEC_NOTES[k]}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </section>
           {real && l.about && <section className="cv-sec"><h2>From the seller</h2><p className="muted">{l.about}</p></section>}
           {l.make && l.model && l.year > 0 && <Safety l={l} />}
@@ -74,33 +78,33 @@ export default function CarPage() {
           </section>
         </div>
         <aside className="cv-buy card">
-          <p className="eyebrow">{real ? "For sale on eBay Motors" : "Example listing"}</p>
+          <p className="eyebrow" data-explain={real ? undefined : "example"}>{real ? "For sale on eBay Motors" : "Example listing"}</p>
           <h1 className="cv-title">{t}</h1>
           <p className="muted">{[l.miles ? miles(l.miles) + " miles" : "", l.drive, FUELNAME[l.fuel], real ? l.where : `${l.away} miles away`].filter(Boolean).join(" · ")}</p>
-          <p className="cv-price">{fmt(l.price)}</p>
+          <p className="cv-price" data-explain={l.auction ? "current-bid" : "price"}>{fmt(l.price)}</p>
           {real && <p className="fine">{l.auction ? "This is an auction. The price shown is the current bid, and the final price will be higher. " : ""}Carlo has not checked this car. The price and details come from the seller's eBay listing.</p>}
           <div className="calc">
             <p className="f-label">Estimate your payment</p>
-            <label className="field">Down payment<span className="money"><span aria-hidden="true">$</span>
+            <label className="field" data-explain="down" data-label="Down payment">Down payment<span className="money"><span aria-hidden="true">$</span>
               <input inputMode="numeric" maxLength={6} autoComplete="off" value={down} onChange={(e) => setDown(Math.min(Number(e.target.value.replace(/\D/g, "")) || 0, l.price))} /></span></label>
-            <div className="f-group"><p className="f-label">Loan length</p><div className="credit credit-4" role="group" aria-label="Loan length">
+            <div className="f-group"><p className="f-label" data-explain="term">Loan length</p><div className="credit credit-4" role="group" aria-label="Loan length">
               {TERMS.map((n) => <button key={n} type="button" aria-pressed={n === term} onClick={() => setTerm(n)}>{n} mo</button>)}</div></div>
-            <div className="f-group"><p className="f-label">Your credit score</p><CreditBands className="credit credit-sm" /></div>
+            <div className="f-group"><p className="f-label" data-explain="credit">Your credit score</p><CreditBands className="credit credit-sm" /></div>
             <div className="result" aria-live="polite">
-              <p className="g-big">{fmt(pmt)}/mo</p>
-              <p className="fine">Estimate at {apr}% APR for {term} months, on {fmt(P)} borrowed.</p>
+              <p className="g-big" data-explain="monthly" data-term={term} data-down={down}>{fmt(pmt)}/mo</p>
+              <p className="fine">Estimate at <span data-explain="apr">{apr}% APR</span> for {term} months, on <span data-explain="borrowed" data-down={down}>{fmt(P)} borrowed</span>.</p>
               <div className="rows">
-                {[["Total interest", interest], ["Total of payments", pmt * term], ["Full cost with down payment", pmt * term + down]].map(([k, v]) => <div key={k}><span>{k}</span><b>{fmt(v)}</b></div>)}
+                {[["Total interest", interest], ["Total of payments", pmt * term], ["Full cost with down payment", pmt * term + down]].map(([k, v]) => <div key={k} data-explain={ROW_NOTES[k]}><span>{k}</span><b>{fmt(v)}</b></div>)}
               </div>
-              <p className="fine">Includes 6% sales tax and $500 in fees. Insurance, fuel and upkeep are extra.</p>
+              <p className="fine" data-explain="tax-fees">Includes 6% sales tax and $500 in fees. Insurance, fuel and upkeep are extra.</p>
             </div>
-            <Link className="link" href={`/guide?price=${l.price}&down=${down}&term=${term}`}>See how this loan works</Link>
+            <Link className="link" data-explain="how-loan" href={`/guide?price=${l.price}&down=${down}&term=${term}`}>See how this loan works</Link>
           </div>
           <div className="btn-row">
-            {real && <a className="go" href={l.url} target="_blank" rel="noopener noreferrer">See this car on eBay</a>}
-            <Link className={real ? "ghost" : "go"} href={ask(`I'm looking at a ${t} listed at ${fmt(l.price)}${l.miles ? ` with ${miles(l.miles)} miles` : ""}. What should I know?`)}>Ask Carlo about this car</Link>
-            <button type="button" className="ghost" aria-pressed={saved} onClick={() => toggleShort(l.id)}>{saved ? "On your shortlist" : "Add to shortlist"}</button>
-            <Link className="ghost" href={`/loan?price=${l.price}&car=${encodeURIComponent(t)}`}>Get a loan for this car</Link>
+            {real && <a className="go" data-explain="view-ebay" href={l.url} target="_blank" rel="noopener noreferrer">See this car on eBay</a>}
+            <Link className={real ? "ghost" : "go"} data-explain="ask-car" href={ask(`I'm looking at a ${t} listed at ${fmt(l.price)}${l.miles ? ` with ${miles(l.miles)} miles` : ""}. What should I know?`)}>Ask Carlo about this car</Link>
+            <button type="button" className="ghost" data-explain="shortlist" aria-pressed={saved} onClick={() => toggleShort(l.id)}>{saved ? "On your shortlist" : "Add to shortlist"}</button>
+            <Link className="ghost" data-explain="get-loan" href={`/loan?price=${l.price}&car=${encodeURIComponent(t)}`}>Get a loan for this car</Link>
           </div>
           <div className="f-group"><p className="f-label">Or ask Carlo</p><div className="ask-chips">
             {[`Is ${fmt(l.price)} a fair price for this ${l.model || "car"}?`, `What should I check on a ${l.year || "used"} ${l.model || "car"}?`, `Help me negotiate on this ${l.model || "car"}.`].map((q) => <Link key={q} className="ask-chip" href={ask(q)}>{q}</Link>)}

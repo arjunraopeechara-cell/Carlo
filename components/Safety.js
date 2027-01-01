@@ -26,7 +26,7 @@ export default function Safety({ l }) {
     body = (
       <>
         {ratings
-          ? <div className="stats stars">{ratings.stars.map(([label, n]) => (
+          ? <div className="stats stars" data-explain="stars" data-label="Crash-test stars">{ratings.stars.map(([label, n]) => (
               <div key={label} className="stat"><span>{label}</span>
                 {n ? <b role="img" aria-label={`${n} out of 5 stars`}>{"★".repeat(n)}<i>{"★".repeat(5 - n)}</i></b> : <b className="none">Not rated</b>}</div>
             ))}</div>
@@ -47,5 +47,5 @@ export default function Safety({ l }) {
       </>
     );
   }
-  return <section className="cv-sec"><h2>Safety and recalls</h2>{body}</section>;
+  return <section className="cv-sec"><h2 data-explain="recalls">Safety and recalls</h2>{body}</section>;
 }

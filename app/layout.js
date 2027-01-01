@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import TopBar from "@/components/TopBar";
+import Helper from "@/components/Helper";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-display" });
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
@@ -27,10 +28,11 @@ export default function RootLayout({ children }) {
         <Providers>
           <Suspense><TopBar /></Suspense>
           <Suspense>{children}</Suspense>
+          <Suspense><Helper /></Suspense>
         </Providers>
         <footer className="in">
           <nav className="foot-nav" aria-label="Footer">
-            <Link href="/search">Used cars</Link><Link href="/sell">Sell your car</Link><Link href="/#brands">Brands</Link><Link href="/loan">Get a loan</Link><Link href="/guide">Loan guide</Link><Link href="/carlo">Ask Carlo</Link><Link href="/shortlist">Shortlist</Link>
+            <Link href="/search">Used cars</Link><Link href="/sell">Sell your car</Link><Link href="/#brands">Brands</Link><Link href="/loan">Get a loan</Link><Link href="/guide">Loan guide</Link><Link href="/carlo">Ask Carlo</Link><Link href="/shortlist">Shortlist</Link><a href="/#helper">Show the helper</a>
           </nav>
           <p>Carlo uses AI and can get things wrong. Carlo is not a lender or a dealer. Prices and rates are examples, not offers. Monthly estimates use a typical used-car rate for the credit score you pick (8.81% APR for 661–780 unless you change it, from Experian's Q2 2026 averages), 60 months and $2,000 down unless stated, plus 6% sales tax and $500 in fees. Insurance, fuel and upkeep are extra.</p>
         </footer>

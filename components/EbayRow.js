@@ -13,11 +13,11 @@ export function EbayCard({ i }) {
       <div className="l-body">
         <Link className="l-link" href={`/car/${i.id}`}>{i.title}</Link>
         {i.miles > 0 && <p className="l-meta">{i.miles.toLocaleString("en-US")} miles</p>}
-        <p className="l-price">{fmt(i.price)}</p>
-        {i.auction ? <p className="l-pay">Current bid. The final price will be higher.</p>
-          : i.price < 5000 ? <p className="l-pay">Cars at this price are usually bought with cash.</p>
-          : <p className="l-pay"><b>{fmt(payment(i.price, apr))}/mo</b> est. · {apr}% APR · {TERM} mo</p>}
-        <p className="l-away">{i.where}{i.branded && <span className="tag">Salvage or rebuilt</span>}<a className="tag tag-link" href={"https://www.ebay.com/itm/" + i.id.slice(5)} target="_blank" rel="noopener noreferrer">View on eBay ↗</a></p>
+        <p className="l-price" data-explain="price">{fmt(i.price)}</p>
+        {i.auction ? <p className="l-pay" data-explain="current-bid">Current bid. The final price will be higher.</p>
+          : i.price < 5000 ? <p className="l-pay" data-explain="cash">Cars at this price are usually bought with cash.</p>
+          : <p className="l-pay"><b data-explain="monthly">{fmt(payment(i.price, apr))}/mo</b> est. · <span data-explain="apr">{apr}% APR</span> · <span data-explain="term">{TERM} mo</span></p>}
+        <p className="l-away">{i.where}{i.branded && <span className="tag" data-explain="salvage">Salvage or rebuilt</span>}<a className="tag tag-link" data-explain="view-ebay" href={"https://www.ebay.com/itm/" + i.id.slice(5)} target="_blank" rel="noopener noreferrer">View on eBay ↗</a></p>
       </div>
     </article>
   );

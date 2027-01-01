@@ -60,8 +60,8 @@ function BudgetPane() {
         <CreditBands />
       </div>
       <div className="find">
-        <p aria-live="polite"><span className="big">Used cars up to about {fmt(round100(priceFor(monthly, apr)))}</span><br />
-          <span className="fine">{TERM} months at {apr}% APR, typical for {band} credit, with {fmt(DOWN)} down. About {fmt(interest)} in interest. Example rate, not an offer.</span></p>
+        <p aria-live="polite"><span className="big" data-explain="up-to">Used cars up to about {fmt(round100(priceFor(monthly, apr)))}</span><br />
+          <span className="fine">{TERM} months at {apr}% APR, typical for {band} credit, with {fmt(DOWN)} down. About {fmt(interest)} in interest. <span data-explain="example-rate">Example rate, not an offer.</span></span></p>
         <button type="button" className="go" onClick={() => router.push(`/search?monthly=${monthly}`)}>Find cars</button>
       </div>
     </div>
@@ -135,7 +135,7 @@ export default function Home() {
                 <li><b>Work out your budget</b> from what you can pay each month, interest included.</li>
                 <li><b>Chat with Carlo, an AI guide,</b> to check a dealer's quote or know what to say.</li>
               </ul>
-              <section className="panel" aria-label="Find a car">
+              <section className="panel" aria-label="Find a car" data-tour="tour-budget">
                 <div className="tabs" role="group" aria-label="Find a car by">
                   {TABS.map(([k, label]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{label}</button>)}
                 </div>
@@ -162,9 +162,9 @@ export default function Home() {
       </header>
 
       <main>
-        <div className="sec in home-cars"><EbayRow sv={HOME_CARS} max={20000} title="For sale now under $20,000" count={6} /></div>
+        <div className="sec in home-cars" data-tour="tour-cars"><EbayRow sv={HOME_CARS} max={20000} title="For sale now under $20,000" count={6} /></div>
 
-        <section className="sec in" id="carlo">
+        <section className="sec in" id="carlo" data-tour="tour-ask">
           <h2>A guide in your pocket, not a salesperson</h2>
           <dl className="steps">
             <div><dt>Before you go</dt><dd>Set a budget that includes the whole loan, and know what a fair rate looks like for your credit.</dd></div>
@@ -201,7 +201,7 @@ export default function Home() {
         <section className="cost" id="cost">
           <div className="in">
             <div className="cost-copy">
-              <h2>A lower payment can cost you more</h2>
+              <h2 data-explain="lower-payment">A lower payment can cost you more</h2>
               <p>Dealers like to talk about the monthly number. Carlo shows you the whole loan next to it, so a longer term never catches you out.</p>
               <Link className="ghost" href="/guide">How a car loan works</Link>
             </div>
